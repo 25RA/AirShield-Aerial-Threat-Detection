@@ -1,0 +1,335 @@
+/* ===============================
+ GLOBAL
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, #0a2a3a, #000814);
+    color: #e6faff;
+    overflow-x: hidden;
+}
+
+/* ===============================
+ TOP BAR
+================================ */
+.top-bar {
+    padding: 18px 30px;
+    background: linear-gradient(to right, #001f33, #003b5c);
+    border-bottom: 2px solid #00eaff;
+}
+
+/* ===============================
+ CONTAINER
+================================ */
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 24px;
+    width: 100%;
+}
+
+/* ===============================
+ PANELS
+================================ */
+.panel {
+    background: linear-gradient(145deg, #041622, #061e2f);
+    border: 1px solid #00eaff;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 420px;
+}
+
+.panel:nth-child(3) {
+    grid-column: span 3;
+}
+
+/* ===============================
+ BUTTONS & INPUTS
+================================ */
+input[type="file"] {
+    width: 100%;
+    padding: 6px;
+    background: #000;
+    color: #00eaff;
+    border: 1px solid #00eaff;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #00eaff;
+    color: #001219;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+/* ===============================
+ RESULT CARDS
+================================ */
+.fusion-card {
+    background: #07131f;
+    border: 1px solid #00eaff55;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 15px;
+}
+
+.fusion-card h3 {
+    color: #00eaff;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #00eaff44;
+}
+
+/* ===============================
+ ALERT
+================================ */
+.alert-box {
+    border: 2px solid red;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: red;
+    background: rgba(255,0,0,0.05);
+    border-radius: 6px;
+}
+
+/* ===============================
+ BARS
+================================ */
+.bar-bg {
+    width: 100%;
+    height: 14px;
+    background: #111;
+    border-radius: 10px;
+    margin-bottom: 6px;
+}
+
+.bar {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.bar.safe { background: #4caf50; }
+.bar.warning { background: #ff9800; }
+.bar.danger { background: #f44336; }
+
+/* ===============================
+ MEDIA
+================================ */
+audio, video {
+    width: 100%;
+    margin-bottom: 10px;
+    background: black;
+}
+
+/* ===============================
+ RESPONSIVE
+================================ */
+@media (max-width: 1100px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .panel:nth-child(3) {
+        grid-column: span 1;
+    }
+}
+
+/* ===============================
+ LANDING SCREEN
+================================ */
+.landing-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #041c2d, #000814);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    transition: opacity 0.6s ease;
+}
+
+.landing-content {
+    text-align: center;
+}
+
+.landing-logo {
+    width: 260px;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 25px #00eaff);
+}
+
+.landing-title {
+    font-size: 56px;
+    letter-spacing: 8px;
+    color: #00eaff;
+}
+
+.landing-subtitle {
+    margin-top: 12px;
+    opacity: 0.85;
+    font-size: 16px;
+}
+
+.enter-btn {
+    margin-top: 40px;
+    padding: 16px 44px;
+    background: #00eaff;
+    color: #001219;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.enter-btn:hover {
+    box-shadow: 0 0 30px #00eaff;
+}
+
+/* ===============================
+ VISIBILITY
+================================ */
+.hidden {
+    display: none;
+}
+
+/* ===============================
+ EXPLAINABILITY PANEL
+================================ */
+.explainability-card {
+    max-width: 1000px;
+    margin: 50px auto;
+    background: linear-gradient(145deg, #041622, #061e2f);
+    border: 1px solid #00eaff;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(0, 234, 255, 0.18);
+    overflow: hidden;
+}
+
+/* ===============================
+ HEADER (CLICKABLE)
+================================ */
+.explainability-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(0, 234, 255, 0.06);
+    transition: background 0.25s ease;
+}
+
+.explainability-header:hover {
+    background: rgba(0, 234, 255, 0.12);
+}
+
+.explainability-header .title {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #00eaff;
+}
+
+.explainability-header .arrow {
+    font-size: 18px;
+    color: #00eaff;
+    transition: transform 0.3s ease;
+}
+
+/* Arrow rotate when open */
+.explainability-header.open .arrow {
+    transform: rotate(180deg);
+}
+
+/* ===============================
+ CONTENT (COLLAPSIBLE)
+================================ */
+.explainability-content {
+    padding: 22px 26px;
+    animation: fadeSlide 0.35s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Smooth open animation */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+ STEP BLOCKS
+================================ */
+.step {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-left: 2px solid rgba(0, 234, 255, 0.35);
+    margin-left: 12px;
+}
+
+.step:last-child {
+    border-left: none;
+}
+
+.step-num {
+    min-width: 38px;
+    height: 38px;
+    background: #00eaff;
+    color: #001219;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px #00eaff;
+}
+
+.step-text h4 {
+    margin-bottom: 6px;
+    color: #00eaff;
+    font-size: 16px;
+}
+
+.step-text p {
+    font-size: 14px;
+    line-height: 1.65;
+    opacity: 0.9;
+}
+
+/* ===============================
+ STATUS
+================================ */
+.system-status {
+    text-align: center;
+    padding: 14px;
+    border-top: 1px solid rgba(0, 234, 255, 0.35);
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.ok {
+    color: #00ff88;
+    font-weight: bold;
+}

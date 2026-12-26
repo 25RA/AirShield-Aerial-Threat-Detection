@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AirShield | Aerial Threat Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ===============================
+ LANDING SCREEN
+================================ -->
+<div id="landingScreen" class="landing-screen">
+    <div class="landing-content">
+        <img src="/static/images/airshield_logo.png"
+             alt="AirShield Logo"
+             class="landing-logo">
+
+        <h1 class="landing-title">AIRSHIELD</h1>
+        <p class="landing-subtitle">
+            AI-Powered Aerial Threat Detection System
+        </p>
+
+        <button class="enter-btn" onclick="enterDashboard()">
+            ▶ ENTER COMMAND CENTER
+        </button>
+    </div>
+</div>
+
+<!-- ===============================
+ MAIN DASHBOARD (HIDDEN INITIALLY)
+================================ -->
+<div id="dashboard" class="hidden">
+
+<header class="top-bar">
+    <h1>🛡 AIRSHIELD</h1>
+    <span class="subtitle">Aerial Threat Detection & Classification System</span>
+</header>
+
+<div class="container">
+
+    <!-- ACOUSTIC PANEL -->
+    <div class="panel">
+        <h2>🎧 Acoustic Intelligence</h2>
+        <input type="file" id="audioFile" accept=".wav,.mp3">
+        <button onclick="sendAudio()">Analyze Audio</button>
+        <div class="result-box" id="audioResult">No audio analyzed</div>
+    </div>
+
+    <!-- VIDEO PANEL -->
+    <div class="panel">
+        <h2>📡 Visual Surveillance</h2>
+        <input type="file" id="videoFile" accept=".mp4,.avi">
+        <button onclick="sendVideo()">Analyze Video</button>
+        <div class="result-box" id="videoResult">No video analyzed</div>
+    </div>
+
+    <!-- FUSION PANEL (FULL WIDTH) -->
+    <div class="panel">
+        <h2>🧠 Multimodal Fusion Intelligence</h2>
+
+        <input type="file" id="fusionAudio" accept=".wav,.mp3">
+        <audio id="fusionAudioPlayer" controls></audio>
+
+        <input type="file" id="fusionVideo" accept=".mp4">
+        <video id="fusionVideoPlayer" controls></video>
+
+        <button onclick="sendFusion()">Analyze Fusion</button>
+
+        <!-- Fusion textual result -->
+        <div id="fusionResult" class="result-box">
+            No fusion analysis yet
+        </div>
+
+        <!-- ===============================
+             THREAT VISUALIZATION
+        ================================ -->
+        <div class="threat-visuals">
+
+            <!-- Threat Score -->
+            <div class="threat-bar-container">
+                <div class="threat-bar-label">
+                    Threat Score: <span id="threatScoreText">--</span> / 100
+                </div>
+                <div class="threat-bar-bg">
+                    <div id="threatScoreBar" class="threat-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Audio vs Video Confidence -->
+            <div class="confidence-compare">
+                <div class="confidence-title">Audio vs Video Confidence</div>
+
+                <div class="confidence-row">
+                    <span>Audio</span>
+                    <div class="confidence-bg">
+                        <div id="audioConfBar" class="confidence-fill audio"></div>
+                    </div>
+                    <span id="audioConfText">--%</span>
+                </div>
+
+                <div class="confidence-row">
+                    <span>Video</span>
+                    <div class="confidence-bg">
+                        <div id="videoConfBar" class="confidence-fill video"></div>
+                    </div>
+                    <span id="videoConfText">--%</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ===============================
+ EXPLAINABILITY PANEL
+================================ -->
+<div class="explainability-card">
+    <div class="explainability-header" onclick="toggleDecisionFlow()">
+        <span class="title">How AirShield Makes Decisions</span>
+        <span id="decisionArrow" class="arrow">▼</span>
+    </div>
+
+    <div id="decisionContent" class="explainability-content hidden">
+
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+                <h4>Multimodal Input</h4>
+                <p>AirShield receives both acoustic and visual inputs for robust detection.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+                <h4>Independent Intelligence</h4>
+                <p>Audio and video are analyzed separately using optimized AI models.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+                <h4>Multimodal Fusion</h4>
+                <p>Rule-based fusion combines both outputs for reliable decisions.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-text">
+                <h4>Threat Scoring</h4>
+                <p>Threat score (0–100) computed using confidence and persistence.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-text">
+                <h4>Behavior Analysis</h4>
+                <p>Loitering and persistence patterns are analyzed.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-text">
+                <h4>Adaptive Alerts</h4>
+                <p>Alerts generated based on threat severity.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">7</div>
+            <div class="step-text">
+                <h4>Explainable AI</h4>
+                <p>Every decision is transparent and human-readable.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="system-status">
+        Status: <span class="ok">SYSTEM OPERATIONAL</span>
+    </div>
+</div>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,7 +1,12 @@
-ultralytics
-librosa
+flask
 opencv-python
-streamlit
 numpy
 tensorflow
+scikit-learn
 matplotlib
+ultralytics
+librosa
+torch
+streamlit
+joblib
+pandas
