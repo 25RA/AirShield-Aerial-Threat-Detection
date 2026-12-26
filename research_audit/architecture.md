@@ -1,8 +1,6 @@
 # AirShield System Architecture
 
-This document presents five Mermaid architecture diagrams derived strictly from verified source code and model artifacts in the AirShield repository. Components that are partially implemented, disconnected between the two parallel entry points, or unverified at runtime are explicitly marked.
 
----
 
 ## 1. High-Level System Architecture
 
